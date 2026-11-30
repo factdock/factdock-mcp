@@ -24,7 +24,7 @@ Factdock is a multilingual search engine for primary sources. It searches the we
 | Government and infrastructure projects | `gov_infra_search` |
 | Laws (official text of an article) | `statute_search` |
 | Contracts | `contract_review`, `contract_bilingual_compare`, `contract_draft_outline`, `contract_draft_generate` |
-| Medicine databases | `medical_db_search`, `medical_db_detail` |
+| Medicine databases | `medical_db_search`, `medical_db_detail`, `same_ingredient_search`, `drugs_by_indication` |
 | Veterinary references | `vet_drug_risk_check`, `vet_intake_crosscheck`, `clinical_fact_search`, `clinical_hypothesis_search`, `clinical_web_context` |
 | Infectious disease map | `epidemic_diseases`, `epidemic_risk` |
 | Global Insights news feed | `insights_feed`, `insights_videos` |
@@ -41,7 +41,7 @@ The full tool list with descriptions is published at <https://fact-dock.com/.wel
 
 **Statute search (`statute_search`):** the official, currently-in-force text of a law article with its effective date and the law's amendment history, from the government's own legislation database: Japan, the United Kingdom, the EU (every official EU language), Spain and Sweden live, and Factdock's copies of the official bulk data for France, Germany, the US Code of Federal Regulations and Canada. The provision text is never written by AI; a reference translation is returned next to the original. Other countries are not charged and get the link to the official database.
 
-**Medical and veterinary questions:** `academic_search` covers fields other than medicine and veterinary medicine (economics, engineering, law, environment and more) and does not search medical databases. For a medical or veterinary question use `medical_literature_search` (it asks for humans or which animal first); for drug labels and side effects use `medical_db_search` (literature takes `species`).
+**Medical and veterinary questions:** `academic_search` covers fields other than medicine and veterinary medicine (economics, engineering, law, environment and more) and does not search medical databases. For a medical or veterinary question use `medical_literature_search` (it asks for humans or which animal first); for drug labels and side effects use `medical_db_search` (literature takes `species`); to find products with the same active ingredient in other countries use `same_ingredient_search`, and to find medicines whose label lists a disease use `drugs_by_indication`.
 
 ## Connect
 
