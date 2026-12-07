@@ -25,7 +25,8 @@ Factdock is a multilingual search engine for primary sources. It searches the we
 | Laws (official text of an article) | `statute_search` |
 | Contracts | `contract_review`, `contract_bilingual_compare`, `contract_draft_outline`, `contract_draft_generate` |
 | Medicine databases | `medical_db_search`, `medical_db_detail`, `same_ingredient_search`, `drugs_by_indication` |
-| Veterinary references | `vet_drug_risk_check`, `vet_intake_crosscheck`, `clinical_fact_search`, `clinical_hypothesis_search`, `clinical_web_context` |
+| Veterinary references | `vet_drug_risk_check`, `vet_intake_crosscheck`, `clinical_fact_search`, `clinical_hypothesis_search`, `clinical_web_context`, `clinical_overlap_ranking` |
+| Deep Reader (document text: summary, translation, key points) | `deep_reader_text` |
 | Infectious disease map | `epidemic_diseases`, `epidemic_risk` |
 | Global Insights news feed | `insights_feed`, `insights_videos` |
 | Documents from results (Word, PDF or Markdown, using your templates) | `list_doc_templates`, `create_work_document` (free) |
