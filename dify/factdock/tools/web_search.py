@@ -13,6 +13,7 @@ class WebSearchTool(Tool):
         args = {
             "query": p.get("query"),
             "zone": p.get("zone"),
+            "search_lang": (p.get("search_lang") or "").strip() or None,
             "intent": p.get("intent") or "local_voice",
             "time_range": p.get("time_range") or "any",
             "keywords": split_list(p.get("keywords"))[:8],

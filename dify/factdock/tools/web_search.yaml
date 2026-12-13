@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: Search one country (in that country's own language) or one language sphere, with source tiers and translated titles and summaries. Uses API credits.
-  llm: Searches the web of ONE country in its own language (zone cc_XX) or ONE language sphere, and returns original sources with URLs, dates and translated titles and summaries. The country must come from the user; do not guess it from the query or the user's language.
+  llm: Searches the web of ONE country in its own language (zone cc_XX) or ONE language sphere, and returns original sources with URLs, dates and translated titles and summaries. The country must come from the user; do not guess it from the query or the user's language. For a country with more than one official language, ask the user for the search language and pass it as search_lang. Pass the user's own words; never invent keywords, synonyms, exclude words or English translations - Factdock builds the 3 search stages and the translations itself.
 parameters:
   - name: query
     type: string
@@ -16,7 +16,7 @@ parameters:
       en_US: Query
     human_description:
       en_US: What you want to find, in natural language.
-    llm_description: The question or topic in natural language.
+    llm_description: The user's question or topic in natural language, in the user's own words (do not translate it or add words).
   - name: zone
     type: string
     required: true
@@ -25,7 +25,16 @@ parameters:
       en_US: Country or language sphere
     human_description:
       en_US: '"cc_" + ISO country code (e.g. cc_JP, cc_DE, cc_BR), or a language sphere: en_global, zh-CN, zh-TW, es, pt, fr, ar.'
-    llm_description: '"cc_" + ISO 3166-1 alpha-2 for one country (e.g. cc_JP), or one of en_global, zh-CN, zh-TW, es, pt, fr, ar. "worldwide" is not available.'
+    llm_description: '"cc_" + ISO 3166-1 alpha-2 for one country (e.g. cc_JP), or one of en_global, zh-CN, zh-TW, es, pt, fr, ar. "worldwide" is not available. Ask the user which one.'
+  - name: search_lang
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Search language
+    human_description:
+      en_US: Language to search in, for a country with more than one official language (e.g. Switzerland de/fr/it, Belgium nl/fr/de, Canada en/fr, India en/hi/...). The user's choice.
+    llm_description: BCP 47 language to search in when zone is one country (cc_XX) with more than one official language - ask the user which language; do not infer it from the query, the user's language or lang. Without it such a call is refused without charge. Not needed for a single-language country or a language sphere.
   - name: intent
     type: select
     required: false
@@ -77,8 +86,8 @@ parameters:
     label:
       en_US: Keywords
     human_description:
-      en_US: Optional comma-separated search keywords (up to 8). If empty, Factdock builds them from the query.
-    llm_description: Optional comma-separated search keywords, up to 8.
+      en_US: Optional comma-separated search keywords (up to 8), taken from your own query. If empty, Factdock builds them from the query.
+    llm_description: Optional and normally left empty. Only words taken from the user's own query, in the user's language (comma-separated, up to 8). Do not translate them and do not add words (no invented keywords, synonyms or English translations). Words that do not appear in the query are dropped by the server.
   - name: exclude_terms
     type: string
     required: false
@@ -87,6 +96,7 @@ parameters:
       en_US: Exclude words
     human_description:
       en_US: Optional comma-separated words to exclude.
+    llm_description: Only words the user explicitly asked to exclude, exactly as the user wrote them (comma-separated); never add your own exclude words.
   - name: lang
     type: string
     required: false

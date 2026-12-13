@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: Search scholarly databases for fields other than medicine (economics, engineering, law, environment and more), ranked by evidence tier. The top 10 results come with translated titles and summaries. Uses API credits.
-  llm: Searches scholarly literature for fields other than medicine and veterinary medicine, ranked by evidence tier; the top 10 results include translated titles and summaries, the rest are returned as published. For medical or veterinary questions use medical_literature_search instead.
+  llm: Searches scholarly literature for fields other than medicine and veterinary medicine, ranked by evidence tier; the top 10 results include translated titles and summaries, the rest are returned as published. For medical or veterinary questions use medical_literature_search instead. Pass the user's own words; never invent keywords, synonyms, exclude words or English translations - Factdock builds the 3 search stages and the translations itself.
 parameters:
   - name: query
     type: string
@@ -15,8 +15,8 @@ parameters:
     label:
       en_US: Search keywords
     human_description:
-      en_US: Search keywords (English works best).
-    llm_description: Search keywords for the literature search; English works best.
+      en_US: What to search for, in your own words and language.
+    llm_description: The user's own words in the user's language; do not translate or add words.
   - name: purpose
     type: string
     required: false
@@ -50,6 +50,16 @@ parameters:
       en_US: Exclude words
     human_description:
       en_US: Optional comma-separated words to exclude.
+    llm_description: Only words the user explicitly asked to exclude, exactly as the user wrote them (comma-separated); never add your own exclude words.
+  - name: search_lang
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Journal language
+    human_description:
+      en_US: Language of the national or regional journals to search in addition to the English databases (BCP 47; en = English databases only). The user's choice.
+    llm_description: Language of the national/regional journals searched in addition to the English databases (BCP 47) - ask the user (for example their own language, or the language of the country concerned); en = English databases only. Do not infer it from lang or the query. Without it the call is refused without charge.
   - name: lang
     type: string
     required: false

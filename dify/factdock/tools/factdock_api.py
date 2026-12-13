@@ -12,7 +12,7 @@ from typing import Any
 import requests
 
 BASE_URL = "https://data.fact-dock.com"
-USER_AGENT = "factdock-dify-plugin/0.0.1"
+USER_AGENT = "factdock-dify-plugin/0.0.2"
 # Country web searches, patent searches and company reports can take close to three minutes.
 TIMEOUT = (10, 200)
 

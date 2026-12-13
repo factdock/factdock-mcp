@@ -114,7 +114,7 @@ parameters:
       en_US: Company country code
     human_description:
       en_US: ISO 3166-1 alpha-2 code of the company's country.
-    llm_description: ISO 3166-1 alpha-2 code of the company's country.
+    llm_description: ISO 3166-1 alpha-2 code of the company's country - required for mode=screening. Ask the user; do not infer it from the company name, the user's language or lang (without it a screening call is refused without charge).
   - name: lang
     type: string
     required: false
