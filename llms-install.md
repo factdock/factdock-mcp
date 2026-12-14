@@ -22,5 +22,6 @@ Factdock is a remote MCP server. There is nothing to download, build or run loca
 
 Notes:
 - Paid tools use the user's Factdock credits. Each tool description ends with its price.
-- `web_search` needs a `zone`: a country code such as `cc_JP`, or a language sphere. Confirm the country or language with the user.
+- `web_search` needs a `zone`: one country code such as `cc_JP`. Confirm the country (and, for a country with several official languages, the language) with the user.
+- Some titles or text may come back untranslated, in the original language. Translate them into the user's language before showing them.
 - Veterinary and medicine-database tools need a one-time agreement in the Factdock app first.

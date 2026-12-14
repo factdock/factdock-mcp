@@ -11,7 +11,7 @@ Factdock is a multilingual search engine for primary sources. It searches each c
 
 | Tool | What it does |
 |---|---|
-| Country web search | Searches one country (in its own language) or one language sphere. Choose official, commercial, local-voice or academic sources. |
+| Country web search | Searches one country (in its own language). Choose official, commercial, local-voice or academic sources. |
 | Academic paper search | Scholarly databases ranked by evidence tier, top results translated. |
 | Patent search | One patent office, or the 5 major offices (US, JP, CN, KR, EP) together. |
 | Company risk report | Due-diligence report with basic facts, legal, misconduct and reputation, sources and a risk level. |

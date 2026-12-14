@@ -13,7 +13,7 @@ Factdock is a multilingual search engine for primary sources. It searches the we
 
 | Area | Tools |
 |---|---|
-| Web search by country or language sphere | `web_search` |
+| Web search by country | `web_search` |
 | Academic papers | `academic_search` |
 | Medical & veterinary literature | `medical_literature_search` |
 | Patents | `patent_search`, `patent_detail` |
