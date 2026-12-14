@@ -27,6 +27,6 @@ class TradeComplianceCheckTool(Tool):
             "company_url": p.get("company_url"),
             "company_country": p.get("company_country"),
             "company_code": _cc(p.get("company_code")),
-            "lang": p.get("lang") or "en",
+            "lang": (p.get("lang") or "").strip(),
         }
         yield from run(self, self.runtime.credentials.get("factdock_api_key"), lambda k: call_engine(k, "trade_compliance_check", args))

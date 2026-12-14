@@ -62,13 +62,12 @@ parameters:
     llm_description: Language of the national/regional journals searched in addition to the English databases (BCP 47) - ask the user (for example their own language, or the language of the country concerned); en = English databases only. Do not infer it from lang or the query. Without it the call is refused without charge.
   - name: lang
     type: string
-    required: false
-    default: en
+    required: true
     form: llm
     label:
       en_US: Result language
     human_description:
-      en_US: Language for translated titles and summaries (BCP 47).
+      en_US: Language for translated titles and summaries (BCP 47). Required — the user chooses it (no default language).
     llm_description: BCP 47 code of the user's language.
 extra:
   python:

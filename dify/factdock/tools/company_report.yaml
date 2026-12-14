@@ -89,13 +89,12 @@ parameters:
       en_US: Also look up officers and ownership.
   - name: lang
     type: string
-    required: false
-    default: en
+    required: true
     form: llm
     label:
       en_US: Result language
     human_description:
-      en_US: Language for the report (BCP 47).
+      en_US: Language for the report (BCP 47). Required — the user chooses it (no default language).
     llm_description: BCP 47 code of the user's language.
 extra:
   python:

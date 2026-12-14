@@ -15,6 +15,6 @@ class GovInfraSearchTool(Tool):
             "country_code": (p.get("country_code") or "").strip().upper(),
             "categories": split_list(p.get("sectors"))[:20],
             "city": p.get("city"),
-            "lang": p.get("lang") or "en",
+            "lang": (p.get("lang") or "").strip(),
         }
         yield from run(self, self.runtime.credentials.get("factdock_api_key"), lambda k: call_engine(k, "gov_infra_search", args))

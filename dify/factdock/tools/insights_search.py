@@ -14,7 +14,7 @@ class InsightsSearchTool(Tool):
         p = tool_parameters
         country = (p.get("country") or "").strip().upper() or None
         category = (p.get("category") or "").strip().lower() or None
-        lang = p.get("lang") or "en"
+        lang = (p.get("lang") or "").strip()  # empty: Platform key -> the Factdock account's language; Insights API key -> original language
         limit = max(1, min(20, int(p.get("limit") or 10)))
 
         def go(k: str) -> dict[str, Any]:

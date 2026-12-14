@@ -18,6 +18,6 @@ class PatentSearchTool(Tool):
             "countries": offices,
             "period": p.get("period") or "wide",
             "cpc": p.get("cpc"),
-            "lang": p.get("lang") or "en",
+            "lang": (p.get("lang") or "").strip(),
         }
         yield from run(self, self.runtime.credentials.get("factdock_api_key"), lambda k: call_engine(k, "patent_search", args))

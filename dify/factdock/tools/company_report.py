@@ -19,6 +19,6 @@ class CompanyReportTool(Tool):
             "representative": p.get("representative"),
             "scope": p.get("scope") or "domestic",
             "include_governance": bool(p.get("include_governance")),
-            "lang": p.get("lang") or "en",
+            "lang": (p.get("lang") or "").strip(),
         }
         yield from run(self, self.runtime.credentials.get("factdock_api_key"), lambda k: call_engine(k, "company_report", args))

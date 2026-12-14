@@ -1,4 +1,4 @@
-version: 0.0.2
+version: 0.0.3
 type: plugin
 author: factdock
 name: factdock
@@ -21,7 +21,7 @@ network:
   domains:
     - data.fact-dock.com
 meta:
-  version: 0.0.2
+  version: 0.0.3
   minimum_dify_version: 1.6.0
   arch:
     - amd64

@@ -16,6 +16,6 @@ class AcademicSearchTool(Tool):
             "max_results": int(p.get("max_results") or 60),
             "exclude_terms": split_list(p.get("exclude_terms"))[:10],
             "search_lang": (p.get("search_lang") or "").strip() or None,
-            "lang": p.get("lang") or "en",
+            "lang": (p.get("lang") or "").strip(),
         }
         yield from run(self, self.runtime.credentials.get("factdock_api_key"), lambda k: call_engine(k, "academic_search", args))

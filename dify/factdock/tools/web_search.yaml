@@ -99,13 +99,12 @@ parameters:
     llm_description: Only words the user explicitly asked to exclude, exactly as the user wrote them (comma-separated); never add your own exclude words.
   - name: lang
     type: string
-    required: false
-    default: en
+    required: true
     form: llm
     label:
       en_US: Result language
     human_description:
-      en_US: Language for translated titles and summaries (BCP 47, e.g. en, ja, de, th).
+      en_US: Language for translated titles and summaries (BCP 47, e.g. en, ja, de, th). Required — the user chooses it (no default language).
     llm_description: BCP 47 code of the user's language; results are translated into it.
 extra:
   python:

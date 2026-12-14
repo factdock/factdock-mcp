@@ -117,13 +117,12 @@ parameters:
     llm_description: ISO 3166-1 alpha-2 code of the company's country - required for mode=screening. Ask the user; do not infer it from the company name, the user's language or lang (without it a screening call is refused without charge).
   - name: lang
     type: string
-    required: false
-    default: en
+    required: true
     form: llm
     label:
       en_US: Result language
     human_description:
-      en_US: Language for the results (BCP 47).
+      en_US: Language for the results (BCP 47). Required — the user chooses it (no default language).
     llm_description: BCP 47 code of the user's language.
 extra:
   python:

@@ -64,12 +64,11 @@ parameters:
   - name: lang
     type: string
     required: false
-    default: en
     form: llm
     label:
       en_US: Result language
     human_description:
-      en_US: Language for titles and summaries (BCP 47).
+      en_US: Language for titles and summaries (BCP 47). Leave empty to use, with a Platform key, the language set in your Factdock account, or with an Insights API key, the original language.
     llm_description: BCP 47 code of the user's language.
 extra:
   python:

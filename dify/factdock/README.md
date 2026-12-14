@@ -1,7 +1,7 @@
 # Factdock for Dify
 
 **Author:** factdock
-**Version:** 0.0.2
+**Version:** 0.0.3
 **Type:** tool
 **Source:** https://github.com/factdock/factdock-mcp/tree/main/dify/factdock
 
