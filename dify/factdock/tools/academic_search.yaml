@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: Search scholarly databases for fields other than medicine (economics, engineering, law, environment and more), ranked by evidence tier. The top 10 results come with translated titles and summaries. Uses API credits.
-  llm: Searches scholarly literature for fields other than medicine and veterinary medicine, ranked by evidence tier; the top 10 results include translated titles and summaries, the rest are returned as published. For medical or veterinary questions use medical_literature_search instead. Pass the user's own words; never invent keywords, synonyms, exclude words or English translations - Factdock builds the 3 search stages and the translations itself.
+  llm: Searches scholarly literature for fields other than medicine and veterinary medicine, ranked by evidence tier; the top 10 results include translated titles and summaries, the rest are returned as published. For medical or veterinary questions use medical_literature_search instead. Pass the user's own words; never invent keywords, synonyms, exclude words or English translations - Factdock makes the search and the translations itself.
 parameters:
   - name: query
     type: string

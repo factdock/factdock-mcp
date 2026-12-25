@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: Search one country (in that country's own language), with source tiers and translated titles and summaries. Uses API credits.
-  llm: Searches the web of ONE country in its own language (zone cc_XX), and returns original sources with URLs, dates and translated titles and summaries. The country must come from the user; do not guess it from the query or the user's language. For a country with more than one official language, ask the user for the search language and pass it as search_lang. Pass the user's own words; never invent keywords, synonyms, exclude words or English translations - Factdock builds the 3 search stages and the translations itself.
+  llm: Searches the web of ONE country in its own language (zone cc_XX), and returns original sources with URLs, dates and translated titles and summaries. The country must come from the user; do not guess it from the query or the user's language. For a country with more than one official language, ask the user for the search language and pass it as search_lang. Pass the user's own words; never invent keywords, synonyms, exclude words or English translations - Factdock makes the search and the translations itself.
 parameters:
   - name: query
     type: string
