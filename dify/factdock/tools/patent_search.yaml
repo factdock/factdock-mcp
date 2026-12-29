@@ -5,27 +5,54 @@ identity:
     en_US: Patent search
 description:
   human:
-    en_US: Search patents at one patent office, or at the 5 major offices together. Factdock builds the search queries from your description. One flat price per search (API credits).
-  llm: Searches patent publications at ONE patent office (e.g. JP) or at the 5 major offices together (major5 = US, JP, CN, KR, EP). Country tags come from the publication number. The office must come from the user.
+    en_US: "Finds published patents close to an invention and compares the closest ones with it. The whole world is always searched; you can add countries. The base price is charged when the summary is made, and each added country costs extra (API credits)."
+  llm: "Finds published patents close to an invention. It takes three calls. Call 1: invention and lang; it charges the base price and returns a summary and a search_token. Show the user the whole summary and let them correct it. Call 2: search_token and the summary the user confirmed; it returns the keywords. Show the user every keyword and ask two things: which keywords to search with (1 to 10; the user can take out keywords and add their own) and which one of them is the main keyword, the word that says what the invention is. Also ask which countries to add; each one costs extra. Call 3: search_token, the same summary, keywords (main keyword first) and countries. Never choose for the user. Credits are not returned if the user stops after call 1. Show the result as how_to_show in the answer says."
 parameters:
-  - name: query
+  - name: invention
     type: string
-    required: true
+    required: false
     form: llm
     label:
-      en_US: Invention or technology
+      en_US: Invention
     human_description:
-      en_US: Description of the invention or technology.
-    llm_description: Description of the invention or technology to search for.
-  - name: offices
+      en_US: "Step 1: the description of the invention."
+    llm_description: "Call 1 only: the description of the invention, in the user's own words and language."
+  - name: search_token
     type: string
-    required: true
+    required: false
     form: llm
     label:
-      en_US: Patent office
+      en_US: Search token
     human_description:
-      en_US: One office code (e.g. JP, US, EP, CN, KR, WO), or major5 for US, JP, CN, KR and EP together.
-    llm_description: One office code such as JP, US, EP, CN, KR or WO, or the word major5 for the 5 major offices together.
+      en_US: "Steps 2 and 3: the search_token returned in step 1."
+    llm_description: "Calls 2 and 3: the search_token from call 1, unchanged."
+  - name: summary
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Confirmed summary
+    human_description:
+      en_US: "Steps 2 and 3: the summary after you have checked and corrected it."
+    llm_description: "Calls 2 and 3: the summary as the user confirmed or corrected it."
+  - name: keywords
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Keywords
+    human_description:
+      en_US: "Step 3: 1 to 10 comma-separated keywords. Put the main keyword (the word that says what the invention is) first."
+    llm_description: "Call 3 only: the 1 to 10 keywords the user chose or added, comma-separated, with the main keyword first. Do not translate them and do not add words."
+  - name: countries
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Countries to add
+    human_description:
+      en_US: "Step 3: comma-separated country codes, e.g. JP, KR. For a country with more than one official language add the language, e.g. CH:it. Write none for the worldwide search only."
+    llm_description: "Call 3 only: the countries the user chose to add, as comma-separated codes (e.g. JP, KR). For a country with more than one official language add the language the user chose (e.g. CH:it). Write none when the user wants the worldwide search only."
   - name: period
     type: select
     required: false
@@ -45,14 +72,22 @@ parameters:
       - value: wide
         label:
           en_US: Wide
-  - name: cpc
+  - name: applicant
     type: string
     required: false
     form: form
     label:
-      en_US: CPC class
+      en_US: Applicant
     human_description:
-      en_US: Optional CPC classification to narrow the search.
+      en_US: "Optional: applicant or owner."
+  - name: classes
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: Classification
+    human_description:
+      en_US: "Optional: patent classification codes (IPC or CPC), e.g. H01M10/0525."
   - name: lang
     type: string
     required: true

@@ -1,7 +1,7 @@
 # Factdock for Dify
 
 **Author:** factdock
-**Version:** 0.0.3
+**Version:** 0.0.4
 **Type:** tool
 **Source:** https://github.com/factdock/factdock-mcp/tree/main/dify/factdock
 
@@ -13,7 +13,7 @@ Factdock is a multilingual search engine for primary sources. It searches each c
 |---|---|
 | Country web search | Searches one country (in its own language). Choose official, commercial, local-voice or academic sources. |
 | Academic paper search | Scholarly databases ranked by evidence tier, top results translated. |
-| Patent search | One patent office, or the 5 major offices (US, JP, CN, KR, EP) together. |
+| Patent search | Finds published patents close to an invention and compares the closest ones with it. The whole world is always searched; you can add countries. You confirm the summary, then the keywords and countries. |
 | Company risk report | Due-diligence report with basic facts, legal, misconduct and reputation, sources and a risk level. |
 | Trade and compliance check | Import rules (tariffs, documents, certifications) for a product, or sanctions screening of a company. |
 | Government and infrastructure projects | Public plans, tenders and projects by country and sector. |
@@ -46,7 +46,7 @@ Each search uses the key holder's Factdock API credits at the business price. Ev
 
 ## Notes
 
-- For country, patent-office and company tools, choose the country yourself; the agent should not guess it.
+- For country, patent and company tools, choose the country yourself; the agent should not guess it.
 - Factdock searches and shows published information for reference. It is not legal, medical, veterinary, financial or investment advice and does not replace a professional's judgement.
 
 ## Support
