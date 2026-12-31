@@ -16,7 +16,7 @@ Factdock is a multilingual search engine for primary sources. It searches the we
 | Web search by country | `web_search` |
 | Academic papers | `academic_search` |
 | Medical & veterinary literature | `medical_literature_search` |
-| Patents | `patent_search`, `patent_compare` |
+| Patents | `patent_search`, `patent_more`, `patent_translate`, `patent_compare`, `patent_pdf` |
 | Companies (registry, sanctions, risk) | `company_identify`, `company_report` |
 | Trade compliance (HS codes, tariffs, export controls) | `trade_compliance_check`, `sourcing_search` |
 | Economy and finance statistics | `finance_search` |
